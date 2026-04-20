@@ -1,0 +1,59 @@
+---
+title: Visão Geral da API
+description: Referência completa da API REST do CoreAuth.
+---
+
+## Base URL
+
+```
+https://api.coreauth.com.br/v1
+```
+
+## Autenticação
+
+Todas as requisições precisam do header `Authorization` com sua **Owner ID**:
+
+```http
+Authorization: Bearer SEU_OWNERID
+```
+
+## Formato das respostas
+
+Todas as respostas seguem o padrão:
+
+```json
+{
+  "success": true,
+  "message": "Operação realizada com sucesso",
+  "data": { ... }
+}
+```
+
+Em caso de erro:
+
+```json
+{
+  "success": false,
+  "message": "Descrição do erro"
+}
+```
+
+## Códigos de status HTTP
+
+| Código | Significado |
+|---|---|
+| `200` | Sucesso |
+| `400` | Requisição inválida |
+| `401` | Não autorizado |
+| `403` | Acesso negado (banido, expirado, etc.) |
+| `404` | Recurso não encontrado |
+| `429` | Rate limit atingido |
+| `500` | Erro interno do servidor |
+
+## Rate Limiting
+
+A API aceita até **60 requisições por minuto** por aplicação. Ao atingir o limite, a resposta será `429 Too Many Requests`.
+
+<Info>
+  Prefira usar os SDKs oficiais em vez de chamar a API diretamente — eles gerenciam autenticação, HMAC e rate limiting automaticamente.
+</Info>

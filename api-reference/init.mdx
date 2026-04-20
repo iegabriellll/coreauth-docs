@@ -1,0 +1,50 @@
+---
+title: Inicialização
+description: Inicialize a conexão com o CoreAuth.
+---
+
+## POST /init
+
+Inicializa a sessão da aplicação. Deve ser chamado antes de qualquer outra operação.
+
+### Body
+
+```json
+{
+  "name": "MinhaApp",
+  "ownerid": "SEU_OWNERID",
+  "version": "1.0"
+}
+```
+
+### Parâmetros
+
+<ParamField body="name" type="string" required>
+  Nome da aplicação cadastrada no dashboard
+</ParamField>
+
+<ParamField body="ownerid" type="string" required>
+  Seu ID de proprietário, disponível no dashboard
+</ParamField>
+
+<ParamField body="version" type="string" required>
+  Versão atual da aplicação (ex: `"1.0"`)
+</ParamField>
+
+### Resposta de sucesso
+
+```json
+{
+  "success": true,
+  "message": "Initialized",
+  "sessionid": "abc123xyz..."
+}
+```
+
+### Erros comuns
+
+| Mensagem | Causa |
+|---|---|
+| `Application not found` | `name` ou `ownerid` incorretos |
+| `Application is paused` | App pausado no dashboard |
+| `Version outdated` | Versão desatualizada — usuário precisa atualizar |

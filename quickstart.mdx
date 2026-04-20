@@ -1,0 +1,130 @@
+---
+title: Quickstart
+description: Integre o CoreAuth no seu projeto em menos de 5 minutos.
+---
+
+## 1. Crie sua conta
+
+Acesse [coreauth.com.br/dashboard](https://coreauth.com.br/dashboard) e crie sua conta gratuitamente. Nenhum cartão de crédito necessário.
+
+## 2. Crie uma aplicação
+
+No dashboard, clique em **Criar Aplicação**, dê um nome e salve. Você receberá:
+
+- `name` — nome da sua aplicação
+- `ownerid` — seu ID de proprietário
+- `version` — versão inicial (ex: `1.0`)
+
+## 3. Instale o SDK
+
+Escolha a linguagem do seu projeto:
+
+<CodeGroup>
+
+```bash C#
+# Via NuGet
+Install-Package CoreAuth
+```
+
+```bash Python
+pip install coreauth
+```
+
+```bash JavaScript / TypeScript
+npm install coreauth
+```
+
+```bash C++
+# Baixe a .dll ou .lib na página de releases
+# https://github.com/coreauth/sdk-cpp/releases
+```
+
+</CodeGroup>
+
+## 4. Inicialize no seu código
+
+Substitua `name`, `ownerid` e `version` pelas credenciais da sua aplicação:
+
+<CodeGroup>
+
+```csharp C#
+var app = new CoreAuthApp(
+  name: "MinhaApp",
+  ownerid: "SEU_OWNERID",
+  version: "1.0"
+);
+```
+
+```python Python
+app = CoreAuth(
+  name="MinhaApp",
+  ownerid="SEU_OWNERID",
+  version="1.0"
+)
+```
+
+```javascript JavaScript
+const app = new CoreAuth({
+  name: "MinhaApp",
+  ownerid: "SEU_OWNERID",
+  version: "1.0"
+});
+```
+
+```cpp C++
+CoreAuth app(
+  "MinhaApp",
+  "SEU_OWNERID",
+  "1.0"
+);
+```
+
+</CodeGroup>
+
+## 5. Autentique um usuário
+
+<CodeGroup>
+
+```csharp C#
+var result = await app.Login("usuario", "senha");
+
+if (result.Success) {
+  Console.WriteLine("Bem-vindo, " + result.Username);
+} else {
+  Console.WriteLine("Erro: " + result.Message);
+}
+```
+
+```python Python
+result = app.login("usuario", "senha")
+
+if result.success:
+    print(f"Bem-vindo, {result.username}")
+else:
+    print(f"Erro: {result.message}")
+```
+
+```javascript JavaScript
+const result = await app.login("usuario", "senha");
+
+if (result.success) {
+  console.log("Bem-vindo,", result.username);
+} else {
+  console.error("Erro:", result.message);
+}
+```
+
+</CodeGroup>
+
+<Check>Pronto! Seu app já está protegido pelo CoreAuth.</Check>
+
+## Próximos passos
+
+<CardGroup cols={2}>
+  <Card title="Licenças" icon="key" href="/guides/licenses">
+    Aprenda a gerar e validar licenças
+  </Card>
+  <Card title="Segurança" icon="shield-check" href="/guides/security">
+    Boas práticas de segurança
+  </Card>
+</CardGroup>

@@ -1,0 +1,57 @@
+---
+title: Registro
+description: Registre um novo usuário com uma licença válida.
+---
+
+## POST /register
+
+Cria um novo usuário usando uma licença válida.
+
+### Body
+
+```json
+{
+  "username": "lucasdevv",
+  "password": "minhasenha",
+  "license": "XXXX-XXXX-XXXX-XXXX",
+  "sessionid": "abc123xyz..."
+}
+```
+
+### Parâmetros
+
+<ParamField body="username" type="string" required>
+  Nome de usuário desejado
+</ParamField>
+
+<ParamField body="password" type="string" required>
+  Senha escolhida pelo usuário
+</ParamField>
+
+<ParamField body="license" type="string" required>
+  Chave de licença válida e não utilizada
+</ParamField>
+
+<ParamField body="sessionid" type="string" required>
+  Session ID obtido no `/init`
+</ParamField>
+
+### Resposta de sucesso
+
+```json
+{
+  "success": true,
+  "message": "Registered successfully"
+}
+```
+
+### Erros comuns
+
+| Mensagem | Causa |
+|---|---|
+| `Username already taken` | Nome de usuário já existe |
+| `Invalid license` | Licença inválida ou já usada |
+| `License is banned` | Licença banida |
+| `License expired` | Licença expirada |
+| `Username too long` | Excede o comprimento máximo configurado |
+| `Password is leaked` | Senha encontrada em vazamentos (se ativado) |

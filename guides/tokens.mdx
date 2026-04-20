@@ -1,0 +1,66 @@
+---
+title: Tokens
+description: Tokens permitem acesso direto ao programa sem página de login.
+---
+
+Tokens funcionam como chaves de acesso direto. Diferente das licenças (usadas na página de login/registro), um token autentica o programa **antes mesmo de qualquer tela de login**.
+
+## Quando usar tokens?
+
+- Ferramentas internas sem interface de login
+- Bots e automações
+- Acesso programático à API
+- Distribuição de acesso temporário sem criar usuários
+
+## Tipos de token
+
+| Tipo | Descrição |
+|---|---|
+| Licença | Token vinculado a uma licença existente |
+| Usuário | Token vinculado a um usuário existente |
+
+## Autenticando com token
+
+<CodeGroup>
+
+```csharp C#
+var result = await app.LoginWithToken("TOKEN-AQUI");
+
+if (result.Success) {
+  Console.WriteLine("Acesso liberado!");
+} else {
+  Console.WriteLine(result.Message);
+}
+```
+
+```python Python
+result = app.login_with_token("TOKEN-AQUI")
+
+if result.success:
+    print("Acesso liberado!")
+else:
+    print(result.message)
+```
+
+```javascript JavaScript
+const result = await app.loginWithToken("TOKEN-AQUI");
+
+if (result.success) {
+  console.log("Acesso liberado!");
+}
+```
+
+</CodeGroup>
+
+## Status do token
+
+- **Não Banido** — token ativo e funcional
+- **Banido** — token bloqueado, acesso negado
+
+## Banindo / Desbanindo
+
+No dashboard em **Tokens**, clique nos três pontos do token e selecione **Banir Token** ou **Desbanir Token**.
+
+<Warning>
+  Tokens banidos retornam erro imediatamente na tentativa de autenticação.
+</Warning>

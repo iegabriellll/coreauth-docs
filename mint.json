@@ -1,0 +1,99 @@
+{
+  "name": "CoreAuth",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#ebebeb",
+    "light": "#f5f5f5",
+    "dark": "#0a0a0a",
+    "background": {
+      "dark": "#0a0a0a",
+      "light": "#0a0a0a"
+    }
+  },
+  "theme": "prism",
+  "darkMode": true,
+  "modeToggle": {
+    "default": "dark",
+    "isHidden": true
+  },
+  "topbar": {
+    "style": "gradient"
+  },
+  "topbarLinks": [
+    {
+      "name": "Dashboard",
+      "url": "https://coreauth.com.br/dashboard"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Começar Grátis",
+    "url": "https://coreauth.com.br/dashboard"
+  },
+  "tabs": [
+    {
+      "name": "Guias",
+      "url": "guides"
+    },
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "Dashboard",
+      "icon": "grid-2",
+      "url": "https://coreauth.com.br/dashboard"
+    },
+    {
+      "name": "Suporte",
+      "icon": "discord",
+      "url": "https://discord.gg/coreauth"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Introdução",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "authentication"
+      ]
+    },
+    {
+      "group": "Guias",
+      "pages": [
+        "guides/licenses",
+        "guides/users",
+        "guides/tokens",
+        "guides/sessions",
+        "guides/subscriptions",
+        "guides/webhooks",
+        "guides/event-logs",
+        "guides/security"
+      ]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference/overview",
+        "api-reference/init",
+        "api-reference/login",
+        "api-reference/register",
+        "api-reference/license"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "discord": "https://discord.gg/coreauth",
+    "github": "https://github.com/coreauth"
+  },
+  "feedback": {
+    "thumbsRating": true,
+    "suggestEdit": true
+  }
+}

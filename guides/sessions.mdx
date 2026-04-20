@@ -1,0 +1,54 @@
+---
+title: Sessões
+description: Monitore e gerencie sessões ativas dos seus usuários em tempo real.
+---
+
+Sessões representam usuários **atualmente conectados** na sua aplicação. Cada login bem-sucedido cria uma sessão ativa.
+
+## O que é uma sessão?
+
+Quando um usuário faz login, o CoreAuth cria uma sessão com:
+
+- Token de sessão único
+- IP do usuário
+- HWID do dispositivo
+- Horário de início e expiração
+
+## Configurando a duração da sessão
+
+Em **Configurações → Gerenciamento de Sessão**, defina:
+
+- **Unidade** — segundos, minutos, horas, dias
+- **Duração** — quanto tempo a sessão dura após o login
+
+## Encerrando uma sessão (Kick)
+
+No dashboard em **Sessões**, clique nos três pontos e selecione **Encerrar Sessão**. O usuário será desconectado imediatamente.
+
+## Verificando sessão no código
+
+<CodeGroup>
+
+```csharp C#
+// Após o login, verifique periodicamente se a sessão ainda é válida
+var check = await app.CheckSession();
+
+if (!check.Success) {
+  // Sessão expirada ou encerrada — redirecione para login
+  Environment.Exit(0);
+}
+```
+
+```python Python
+check = app.check_session()
+
+if not check.success:
+    # Sessão inválida
+    exit()
+```
+
+</CodeGroup>
+
+<Tip>
+  Implemente a verificação de sessão em loop no seu programa para detectar kicks e expirações em tempo real.
+</Tip>

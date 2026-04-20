@@ -1,0 +1,77 @@
+---
+title: Licenças
+description: Gere, gerencie e revogue chaves de licença em tempo real.
+---
+
+Licenças são a forma principal de registrar usuários na sua aplicação. Cada licença pode ser usada uma única vez para criar uma conta.
+
+## Gerando licenças
+
+No dashboard, vá em **Licenças → Gerar** e configure:
+
+| Campo | Descrição |
+|---|---|
+| Nível | Tier da licença (ex: 1 = básico, 2 = premium) |
+| Quantidade | Quantas licenças gerar de uma vez |
+| Duração | Tempo de validade após o uso (dias, meses, vitalício) |
+| Nota | Identificação interna opcional |
+
+## Status de uma licença
+
+<CardGroup cols={2}>
+  <Card title="Não Usado" icon="circle-dashed">
+    Licença gerada mas ainda não utilizada
+  </Card>
+  <Card title="Usado" icon="circle-check">
+    Licença já foi resgatada por um usuário
+  </Card>
+  <Card title="Banido" icon="ban">
+    Licença bloqueada manualmente
+  </Card>
+  <Card title="Expirado" icon="clock">
+    Prazo de validade encerrado
+  </Card>
+</CardGroup>
+
+## Validando uma licença no código
+
+<CodeGroup>
+
+```csharp C#
+var result = await app.Register("usuario", "senha", "LICENCA-XXXX");
+
+if (result.Success) {
+  Console.WriteLine("Registrado com sucesso!");
+} else {
+  Console.WriteLine(result.Message);
+}
+```
+
+```python Python
+result = app.register("usuario", "senha", "LICENCA-XXXX")
+
+if result.success:
+    print("Registrado com sucesso!")
+else:
+    print(result.message)
+```
+
+```javascript JavaScript
+const result = await app.register("usuario", "senha", "LICENCA-XXXX");
+
+if (result.success) {
+  console.log("Registrado com sucesso!");
+} else {
+  console.error(result.message);
+}
+```
+
+</CodeGroup>
+
+## Exportando licenças
+
+Clique em **Exportar** na página de Licenças para baixar um `.csv` com todas as chaves e seus status.
+
+## Banindo / Desbanindo
+
+Clique nos três pontos em qualquer licença e selecione **Banir** ou **Desbanir**. Licenças banidas não podem ser usadas para login.

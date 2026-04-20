@@ -1,0 +1,49 @@
+---
+title: Webhooks
+description: Receba eventos em tempo real quando ações ocorrem na sua aplicação.
+---
+
+Webhooks permitem que o CoreAuth **notifique seu servidor** automaticamente quando eventos acontecem — login, registro, ban, etc.
+
+## Configurando o webhook
+
+Em **Configurações → Logging & Integração**, insira a URL do seu webhook do Discord ou endpoint HTTP.
+
+## Eventos disparados
+
+| Evento | Descrição |
+|---|---|
+| `user.login` | Usuário fez login |
+| `user.register` | Novo usuário registrado |
+| `user.banned` | Usuário banido |
+| `license.used` | Licença resgatada |
+| `session.kicked` | Sessão encerrada manualmente |
+
+## Webhook do Discord
+
+O CoreAuth suporta envio direto para **Discord Webhooks**. Cole a URL do webhook do seu canal em **Configurações → Discord Webhook Link**.
+
+Exemplo de mensagem recebida no Discord:
+```
+[CoreAuth] Novo login
+Usuário: lucasdevv
+IP: 177.x.x.x
+HWID: ABC123...
+Horário: 19/04/2026 14:32
+```
+
+## Endpoint HTTP customizado
+
+Se preferir receber no seu próprio servidor:
+
+```json
+POST https://seu-servidor.com/webhook
+
+{
+  "event": "user.login",
+  "username": "lucasdevv",
+  "ip": "177.x.x.x",
+  "hwid": "ABC123",
+  "timestamp": "2026-04-19T14:32:00Z"
+}
+```

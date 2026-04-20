@@ -1,0 +1,56 @@
+---
+title: Assinaturas
+description: Configure planos de acesso para monetizar sua aplicação.
+---
+
+Assinaturas funcionam como **níveis/tiers** dentro da sua aplicação. Você define planos com preços e benefícios diferentes, e os usuários são associados a um nível.
+
+## Criando uma assinatura
+
+No dashboard em **Assinaturas → Criar Assinatura**:
+
+| Campo | Descrição |
+|---|---|
+| Nome | Ex: Premium, VIP, Basic |
+| Nível | Número inteiro (ex: 1, 2, 3) — quanto maior, mais acesso |
+| Preço | Valor cobrado (referência para você controlar) |
+| Descrição | Benefícios do plano |
+
+## Status de uma assinatura
+
+- **Ativo** — plano disponível para novos usuários
+- **Pausado** — plano temporariamente indisponível
+- **Inativo** — plano desativado
+
+## Verificando o nível do usuário no código
+
+<CodeGroup>
+
+```csharp C#
+var login = await app.Login("usuario", "senha");
+
+if (login.Success) {
+  int nivel = login.SubscriptionLevel;
+
+  if (nivel >= 2) {
+    // Acesso a funcionalidades premium
+  }
+}
+```
+
+```python Python
+login = app.login("usuario", "senha")
+
+if login.success:
+    nivel = login.subscription_level
+
+    if nivel >= 2:
+        # Funcionalidades premium
+        pass
+```
+
+</CodeGroup>
+
+<Info>
+  O nível da assinatura é retornado automaticamente no objeto de resposta do login.
+</Info>

@@ -1,0 +1,55 @@
+---
+title: Logs de Eventos
+description: Monitore toda a atividade da sua aplicação com logs detalhados.
+---
+
+Os logs de eventos registram toda a atividade da sua aplicação — logins, registros, erros e eventos customizados enviados pelo seu código.
+
+## Tipos de log
+
+<CardGroup cols={2}>
+  <Card title="Logs da Aplicação" icon="list">
+    Eventos gerados pelo seu programa via SDK
+  </Card>
+  <Card title="Logs do Vendedor" icon="store">
+    Eventos relacionados à sua Seller Key
+  </Card>
+</CardGroup>
+
+## Enviando logs customizados
+
+Use a função `log()` do SDK para registrar eventos personalizados:
+
+<CodeGroup>
+
+```csharp C#
+app.Log("Usuário acessou área premium");
+app.Log("Tentativa de acesso negada: IP bloqueado");
+```
+
+```python Python
+app.log("Usuário acessou área premium")
+app.log("Tentativa de acesso negada: IP bloqueado")
+```
+
+```javascript JavaScript
+app.log("Usuário acessou área premium");
+```
+
+</CodeGroup>
+
+<Warning>
+  O tamanho máximo de cada mensagem de log é **275 caracteres**. Logs são automaticamente excluídos após **1 mês**.
+</Warning>
+
+## Filtrando logs
+
+No dashboard em **Logs de Eventos**, use a barra de busca para filtrar por:
+- Nome de usuário
+- IP
+- Conteúdo da mensagem
+- Data/hora
+
+## Configurando Discord Logging
+
+Para receber logs em tempo real no Discord, clique em **Configurar Discord Logging** e insira a URL do webhook do seu canal.

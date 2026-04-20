@@ -1,0 +1,45 @@
+---
+title: Usuários
+description: Gerencie os usuários registrados na sua aplicação.
+---
+
+Usuários aparecem no dashboard após se registrarem com uma licença válida.
+
+## Informações de cada usuário
+
+| Campo | Descrição |
+|---|---|
+| Username | Nome de usuário escolhido no registro |
+| IP | Último IP de acesso |
+| HWID | Hardware ID do dispositivo |
+| Criado em | Data de criação da conta |
+| Último login | Data e hora do último acesso |
+| 2FA | Se autenticação de dois fatores está ativa |
+| Status | Ativo, Banido ou em Cooldown |
+
+## Ações disponíveis
+
+- **Resetar HWID** — libera o usuário para logar de outro dispositivo
+- **Definir Cooldown** — impede o usuário de logar por um período
+- **Alternar 2FA** — ativa ou desativa o 2FA para o usuário
+- **Banir** — bloqueia o acesso permanentemente
+- **Excluir** — remove o usuário da aplicação
+
+## Banindo um usuário
+
+<CodeGroup>
+
+```csharp C#
+// O ban é feito pelo dashboard ou via API
+// O SDK retorna erro ao tentar login com usuário banido
+var result = await app.Login("usuario_banido", "senha");
+// result.Message → "User is banned"
+```
+
+</CodeGroup>
+
+## Cooldown
+
+O cooldown impede que um usuário faça login por um tempo determinado. Útil para limitar tentativas de acesso ou como punição temporária.
+
+Configure a unidade e duração padrão em **Configurações → Segurança & Restrição de Usuário**.

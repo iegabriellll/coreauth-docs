@@ -1,0 +1,48 @@
+---
+title: Login por Licença
+description: Autentique diretamente com uma chave de licença, sem criar usuário.
+---
+
+## POST /license
+
+Autentica usando apenas a chave de licença, sem necessidade de usuário/senha.
+
+### Body
+
+```json
+{
+  "license": "XXXX-XXXX-XXXX-XXXX",
+  "sessionid": "abc123xyz..."
+}
+```
+
+### Parâmetros
+
+<ParamField body="license" type="string" required>
+  Chave de licença válida
+</ParamField>
+
+<ParamField body="sessionid" type="string" required>
+  Session ID obtido no `/init`
+</ParamField>
+
+### Resposta de sucesso
+
+```json
+{
+  "success": true,
+  "message": "License valid",
+  "subscription": "Developer",
+  "subscriptionLevel": 1,
+  "expiry": "2026-06-30T00:00:00Z"
+}
+```
+
+### Erros comuns
+
+| Mensagem | Causa |
+|---|---|
+| `Invalid license` | Licença não encontrada |
+| `License is banned` | Licença banida |
+| `License expired` | Prazo de validade encerrado |
+| `HWID mismatch` | Dispositivo diferente do registrado |

@@ -1,0 +1,56 @@
+---
+title: Login
+description: Autentique um usuário com nome de usuário e senha.
+---
+
+## POST /login
+
+Autentica um usuário existente.
+
+### Body
+
+```json
+{
+  "username": "lucasdevv",
+  "password": "minhasenha",
+  "sessionid": "abc123xyz..."
+}
+```
+
+### Parâmetros
+
+<ParamField body="username" type="string" required>
+  Nome de usuário
+</ParamField>
+
+<ParamField body="password" type="string" required>
+  Senha do usuário
+</ParamField>
+
+<ParamField body="sessionid" type="string" required>
+  Session ID obtido no `/init`
+</ParamField>
+
+### Resposta de sucesso
+
+```json
+{
+  "success": true,
+  "message": "Logged in",
+  "username": "lucasdevv",
+  "subscription": "Premium",
+  "subscriptionLevel": 2,
+  "expiry": "2026-12-31T00:00:00Z",
+  "hwid": "ABC123DEF456"
+}
+```
+
+### Erros comuns
+
+| Mensagem | Causa |
+|---|---|
+| `Invalid username or password` | Credenciais incorretas |
+| `User is banned` | Usuário banido |
+| `License expired` | Licença do usuário expirada |
+| `HWID mismatch` | Login de dispositivo diferente |
+| `User is on cooldown` | Usuário em período de cooldown |

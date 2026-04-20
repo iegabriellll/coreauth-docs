@@ -1,0 +1,64 @@
+---
+title: Segurança
+description: Boas práticas para proteger seu software com CoreAuth.
+---
+
+<Warning>
+  CoreAuth protege sua **comunicação e autenticação**. Proteger o binário do seu programa é responsabilidade sua. Recomendamos fortemente o uso de um obfuscador/protetor de código.
+</Warning>
+
+## Dicas de Segurança
+
+**Respostas HTTP** — Cada resposta é assinada com HMAC-SHA256. Verifique sempre a assinatura antes de confiar na resposta. Isso previne ataques de "spoof" onde alguém simula uma resposta positiva.
+
+**Falsificação de domínio** — Nunca use `"spoof"` como domínio. Valide o certificado SSL da conexão com o servidor CoreAuth.
+
+**Injeção de processo** — Proteja seu processo contra injeção de DLLs externas. Use verificação de integridade periódica.
+
+## O que você deve fazer como desenvolvedor
+
+<Steps>
+  <Step title="Não armazene dados sensíveis">
+    Nunca salve senhas, tokens ou ownerids em texto puro no binário ou em arquivos locais.
+  </Step>
+  <Step title="Valide a assinatura HMAC">
+    Sempre verifique a assinatura das respostas da API antes de processar o resultado.
+  </Step>
+  <Step title="Implemente verificação de sessão em loop">
+    Chame `CheckSession()` periodicamente para detectar kicks e sessões expiradas.
+  </Step>
+  <Step title="Use obfuscação no seu binário">
+    Obfusque seu código para dificultar engenharia reversa. Ferramentas como ConfuserEx (C#) ou LLVM obfuscation (C++) ajudam.
+  </Step>
+  <Step title="Ative o Hash Check">
+    Em **Configurações → Verificação de Hash**, ative para detectar se o binário foi modificado.
+  </Step>
+</Steps>
+
+## GUID Setup
+
+Para evitar que alguém reutilize respostas antigas da API (replay attacks), o CoreAuth usa um GUID único por sessão.
+
+O GUID é gerado automaticamente pelo SDK e enviado em cada requisição. O servidor valida que o GUID não foi usado anteriormente.
+
+```json
+{
+  "sessionid": "abc123...",
+  "guid": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+}
+```
+
+<Info>
+  Você não precisa gerenciar o GUID manualmente — o SDK cuida disso automaticamente.
+</Info>
+
+## Configurações de segurança disponíveis
+
+| Configuração | Descrição |
+|---|---|
+| HWID Lock | Vincula o usuário ao hardware |
+| Forçar HWID | Bloqueia login com HWID em branco |
+| Bloquear VPN | Impede acesso via VPN |
+| Hash Check | Detecta modificação do binário |
+| Bloquear senhas vazadas | Impede uso de senhas comprometidas |
+| Comprimento mínimo de HWID | Define tamanho mínimo aceito |

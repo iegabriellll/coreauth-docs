@@ -1,0 +1,84 @@
+---
+title: Autenticação
+description: Entenda os métodos de autenticação disponíveis no CoreAuth.
+---
+
+O CoreAuth suporta três métodos principais de autenticação para proteger seu software.
+
+## Métodos disponíveis
+
+<CardGroup cols={3}>
+  <Card title="Login / Registro" icon="user">
+    Usuário entra com nome de usuário e senha usando uma licença
+  </Card>
+  <Card title="Tokens" icon="key-round">
+    Acesso direto ao programa sem página de login
+  </Card>
+  <Card title="Licenças" icon="ticket">
+    Chave usada no registro ou como método de acesso único
+  </Card>
+</CardGroup>
+
+## Login com usuário e senha
+
+O fluxo padrão. O usuário se registra com uma licença válida e depois faz login com usuário/senha.
+
+```
+1. Usuário insere a licença → registro criado
+2. Usuário define usuário e senha
+3. Nas próximas sessões: login com usuário + senha
+```
+
+<CodeGroup>
+
+```csharp C#
+// Registro
+var reg = await app.Register("usuario", "senha", "LICENCA-AQUI");
+
+// Login
+var login = await app.Login("usuario", "senha");
+```
+
+```python Python
+# Registro
+reg = app.register("usuario", "senha", "LICENCA-AQUI")
+
+# Login
+login = app.login("usuario", "senha")
+```
+
+</CodeGroup>
+
+## Autenticação por Token
+
+Tokens permitem acesso ao programa **sem página de login**. Ideal para automações, bots ou acesso programático.
+
+```csharp C#
+var result = await app.LoginWithToken("TOKEN-AQUI");
+```
+
+<Info>
+  Tokens são gerados no dashboard em **Tokens → Gerar Token**. Cada token pode ser atribuído a um usuário ou licença.
+</Info>
+
+## Autenticação por Licença
+
+A licença pode ser usada diretamente como método de acesso, sem criar um usuário.
+
+```csharp C#
+var result = await app.LoginWithLicense("LICENCA-AQUI");
+```
+
+## Two-Factor Authentication (2FA)
+
+O CoreAuth suporta 2FA no lado do cliente. Quando ativado, o usuário precisa confirmar um código após o login.
+
+<Warning>
+  O 2FA precisa ser habilitado nas **Configurações da Aplicação** e implementado no seu cliente.
+</Warning>
+
+## HWID Lock
+
+Quando ativado, o usuário fica vinculado ao hardware do dispositivo. Se reinstalar o SO, o HWID muda e o acesso é bloqueado até um reset manual.
+
+Configure em **Configurações → Bloqueio de HWID**.
